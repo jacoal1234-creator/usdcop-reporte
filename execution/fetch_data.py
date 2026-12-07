@@ -70,7 +70,7 @@ def fetch_trm(desde: str) -> pd.DataFrame:
 def fetch_yahoo(ticker: str, desde: str) -> pd.Series:
     import yfinance as yf
 
-    h = yf.download(ticker, start=desde, progress=False, auto_adjust=False)
+    h = yf.download(ticker, start=desde, progress=False, auto_adjust=False, timeout=30, threads=False)
     if h.empty:
         raise RuntimeError(f"Yahoo no devolvió datos para {ticker}")
     s = h["Close"]
@@ -113,6 +113,7 @@ def main() -> int:
     }
     columnas = {}
     for nombre, (tipo, codigo, enlace) in externas.items():
+        print(f"[INFO] descargando {nombre}...", file=sys.stderr, flush=True)
         try:
             s = fetch_yahoo(codigo, args.desde) if tipo == "yahoo" else fetch_fred(codigo, args.desde)
             columnas[nombre] = s

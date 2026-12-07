@@ -102,4 +102,5 @@ Orden de ejecución:
 - FRED (`fredgraph.csv`) puede dar timeout desde Python con rangos largos. `fetch_data.py` reintenta 3 veces y para el Tesoro a 10 años usa Yahoo `^TNX` como respaldo.
 - El backtest solo usa semanas completas; la semana en curso nunca es objetivo.
 - Las búsquedas web mezclan noticias de nov-2025 con nov-2026: verificar siempre el año en la URL o la fecha de la nota.
-- Pendiente para el próximo semanal: explicar las semanas atípicas (21–25 sep, +5,64%; 5–9 oct, −2,69%) con fuentes.
+- Festivos y TRM: si el martes es festivo (ej. 8-dic), la semana tiene solo tres TRM nuevas; pasar `--festivos`. Si EE. UU. tiene festivo (Acción de Gracias), Colombia no calcula TRM nueva y la del jueves rige también el viernes: la columna `fin` de la semana queda en jueves y `motivos.csv` debe usar esa fecha.
+- `fetch_data.py` puede quedarse colgado en `yf.download` sin timeout; desde el 7-dic pasa `timeout=30, threads=False` e imprime cada serie que descarga.
